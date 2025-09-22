@@ -1,0 +1,58 @@
+<!-- manager/update_payment.html -->
+{% extends 'manager/manager_index.html' %}
+{% load static %}
+{% block content %}
+
+<div class="container mt-5 pt-5">
+    <h2 class="text-center mb-4" style="color:#003366;">Update Student Payment</h2>
+    <table class="table table-bordered table-hover text-center">
+        <thead class="thead-dark">
+            <tr>
+                <th>#</th>
+                <th>Student Name</th>
+                <th>Username</th>
+                <th>Email</th>
+                <th>Course</th>
+                <th>Payment Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for enroll in enrollments %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ enroll.student.get_full_name }}</td>
+                <td>{{ enroll.student.username }}</td>
+                <td>{{ enroll.student.email }}</td>
+                <td>{{ enroll.course.title }}</td>
+                <td>
+                    {% if enroll.is_paid %}
+                        {% if enroll.payment_method == "offline" %}
+                            <span class="badge bg-success">Paid (Offline)</span>
+                        {% elif enroll.payment_method == "stripe" %}
+                            <span class="badge bg-success">Paid (Online)</span>
+                        {% else %}
+                            <span class="badge bg-success">Paid</span>
+                        {% endif %}
+                    {% else %}
+                        <span class="badge bg-danger">Unpaid</span>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if not enroll.is_paid %}
+                    <form method="POST" action="{% url 'approve_payment' enroll.student.id enroll.course.id %}">
+                        {% csrf_token %}
+                        <button class="btn btn-sm btn-primary" type="submit">Mark as Paid (Offline)</button>
+                    </form>
+                    {% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="7">No enrollments found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

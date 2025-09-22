@@ -1,0 +1,49 @@
+{% extends 'trainer/trainer_index.html' %}
+{% load static %}
+{% block content %}
+
+{% for msg in messages %}
+{{ msg }}
+{% endfor %}
+
+
+<div class="container mt-4">
+    <h3 class="mb-4">Student Progress</h3>
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped">
+            <thead class="table-dark">
+                <tr>
+                    <th>Student</th>
+                    <th>Course</th>
+                    <th>Progress</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for entry in student_progress_data %}
+                <tr>
+                    <td>{{ entry.student.user.get_full_name }}</td>
+                    <td>{{ entry.course.title }}</td>
+                    <td>
+                        <div class="progress" style="height: 20px;">
+                            <div class="progress-bar bg-success" role="progressbar"
+                                 style="width: {{ entry.progress }}%;"
+                                 aria-valuenow="{{ entry.progress }}"
+                                 aria-valuemin="0" aria-valuemax="100">
+                                {{ entry.progress }}%
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="3">No student progress data available.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+
+
+{% endblock %}

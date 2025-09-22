@@ -1,0 +1,249 @@
+{% extends 'student/student_index.html' %}
+{% load static %}
+{% load custom_filters %}
+{% block content %}
+
+{% for msg in messages %}
+{{ msg }}
+{% endfor %}
+
+
+
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<!-- Font Awesome for icons -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<style>
+.rating {
+    display: inline-flex;
+    direction: rtl;
+    unicode-bidi: bidi-override;
+    font-size: 2rem; /* Larger size */
+    justify-content: center;
+    align-items: center;
+}
+
+.rating input[type="radio"] {
+    display: none;
+}
+
+.rating label {
+    color: #ccc;
+    cursor: pointer;
+    margin: 0 0.1rem;
+}
+
+.rating input[type="radio"]:checked ~ label,
+.rating label:hover,
+.rating label:hover ~ label {
+    color: #f7c000;
+}
+</style>
+
+
+<div class="container mt-5 pt-5">
+    <h2 class="mb-4" style="color: #001f4d; font-weight: bold;">{{ course.title }}</h2>
+
+    <p><strong>Progress:</strong> {{ progress_percent }}%</p>
+    <div class="progress mb-4">
+        <div class="progress-bar bg-success" role="progressbar" style="width: {{ progress_percent }}%;" aria-valuenow="{{ progress_percent }}" aria-valuemin="0" aria-valuemax="100"></div>
+    </div>
+
+    <div class="row">
+        {% for video in videos %}
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">{{ video.title }}</h5>
+
+                    <!-- Centered Play Button on Black Thumbnail -->
+                    <div class="ratio ratio-16x9 mb-2 rounded shadow-sm bg-black"
+                         style="cursor: pointer; position: relative;"
+                         data-bs-toggle="modal"
+                         data-bs-target="#videoModal{{ video.id }}">
+                        <div class="d-flex justify-content-center align-items-center position-absolute top-0 start-0 w-100 h-100">
+                            <i class="bi bi-play-circle-fill text-white" style="font-size: 3rem;"></i>
+                        </div>
+                    </div>
+
+                                {% if video.id in watched_video_ids %}
+                <span class="badge bg-success">Watched</span>
+                <!-- Star Rating Form -->
+               <form action="{% url 'rate_video' video.id %}" method="post" class="d-inline ms-2">
+
+    {% csrf_token %}
+    <div class="rating">
+        {% with video_ratings|get_item:video.id as current_rating %}
+            {% for i in "54321" %}
+                <input type="radio" name="rating" value="{{ i }}" id="star{{ i }}-{{ video.id }}"
+                       {% if current_rating|stringformat:"s" == i|stringformat:"s" %}checked{% endif %}
+                       onchange="this.form.submit()">
+                <label for="star{{ i }}-{{ video.id }}">★</label>
+            {% endfor %}
+        {% endwith %}
+    </div>
+</form>
+
+
+                    {% else %}
+                        <form method="POST" class="d-inline">
+                            {% csrf_token %}
+                            <input type="hidden" name="video_id" value="{{ video.id }}">
+                            <button type="submit" class="btn btn-outline-primary btn-sm">Mark as Watched</button>
+                        </form>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal -->
+        <div class="modal fade" id="videoModal{{ video.id }}" tabindex="-1" aria-labelledby="videoModalLabel{{ video.id }}" aria-hidden="true">
+          <div class="modal-dialog modal-fullscreen">
+            <div class="modal-content bg-dark">
+              <div class="modal-header border-0">
+                <h5 class="text-white" id="videoModalLabel{{ video.id }}">{{ video.title }}</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+              </div>
+              <div class="modal-body p-0">
+               <video controls class="w-100 h-100" id="video{{ video.id }}">
+                    <source src="{{ video.video_file.url }}" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+              </div>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <style>
+    .rating {
+        display: inline-flex;
+        direction: rtl;
+        unicode-bidi: bidi-override;
+        font-size: 1.2rem;
+    }
+    .rating input[type="radio"] {
+        display: none;
+    }
+    .rating label {
+        color: #ccc;
+        cursor: pointer;
+    }
+    .rating input[type="radio"]:checked ~ label,
+    .rating label:hover,
+    .rating label:hover ~ label {
+        color: #f7c000;
+    }
+
+    .rating input[type="radio"] {
+  display: none;
+}
+
+.rating label {
+  color: #ddd;
+  cursor: pointer;
+  transition: color 0.2s ease-in-out;
+}
+
+.rating input[type="radio"]:checked ~ label,
+.rating label:hover,
+.rating label:hover ~ label {
+  color: #ffc107; /* Bootstrap warning yellow */
+}
+
+
+    </style>
+
+    <!-- Trainer Info Below -->
+ <div class="d-flex justify-content-center mt-5 mb-5">
+  <div class="card shadow-sm border rounded" style="max-width: 600px; width: 100%; background-color: #f8f9fa;">
+    <div class="card-header bg-success text-white">
+      <h5 class="mb-0">
+        <i class="fas fa-chalkboard-teacher me-2"></i> Trainer Contact Info
+      </h5>
+    </div>
+
+    <div class="card-body">
+      <p>
+        <i class="fas fa-user me-2 text-secondary"></i>
+       {% if course.trainer and course.trainer.user %}
+  <strong>Name:</strong> {{ course.trainer.user.get_full_name }}
+{% else %}
+  <strong>Name:</strong> Not Assigned
+{% endif %}
+
+      </p>
+
+      {% if course.trainer.skype_id %}
+      <p>
+        <i class="fab fa-skype me-2 text-primary"></i>
+        <strong>Skype:</strong> {{ course.trainer.skype_id }}
+      </p>
+      {% endif %}
+
+      {% if course.trainer.whatsapp_number %}
+      <p>
+        <i class="fab fa-whatsapp me-2 text-success"></i>
+        <strong>WhatsApp:</strong>
+        <a href="https://wa.me/{{ course.trainer.whatsapp_number }}"
+           target="_blank"
+           class="btn btn-outline-success btn-sm ms-2">
+          {{ course.trainer.whatsapp_number }}
+        </a>
+      </p>
+      {% endif %}
+
+      <form action="{% url 'rate_trainer' course.trainer.id %}" method="post"
+            class="d-flex justify-content-center my-4">
+        {% csrf_token %}
+        <input type="hidden" name="course_id" value="{{ course.id }}">
+        <div class="rating fs-3">
+          {% with trainer_ratings|get_item:course.trainer.id as current_rating %}
+            {% for i in "54321" %}
+              <input type="radio"
+                     name="rating"
+                     value="{{ i }}"
+                     id="trainer_star{{ i }}-{{ course.trainer.id }}"
+                     onchange="this.form.submit()"
+                     {% if current_rating|stringformat:"s" == i|stringformat:"s" %}checked{% endif %}>
+              <label for="trainer_star{{ i }}-{{ course.trainer.id }}">★</label>
+            {% endfor %}
+          {% endwith %}
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const modals = document.querySelectorAll('.modal');
+
+    modals.forEach(modal => {
+        modal.addEventListener('shown.bs.modal', function () {
+            const video = modal.querySelector('video');
+            if (video) {
+                video.play();  // user interacted to open modal, so this will work
+            }
+        });
+
+        modal.addEventListener('hidden.bs.modal', function () {
+            const video = modal.querySelector('video');
+            if (video) {
+                video.pause();
+                video.currentTime = 0;
+            }
+        });
+    });
+});
+</script>
+
+
+{% endblock %}

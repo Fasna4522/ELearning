@@ -1,0 +1,18 @@
+{% extends 'student/student_index.html' %}
+{% load static %}
+{% block content %}
+
+{% for msg in messages %}
+{{ msg }}
+{% endfor %}
+
+
+<div class="container mt-5 pt-5">
+    <div class="alert alert-success text-center">
+        <h4>✅ Payment Successful!</h4>
+        <p>You have been successfully enrolled in: <strong>{{ course.title }}</strong>.</p>
+    </div>
+</div>
+
+
+{% endblock %}

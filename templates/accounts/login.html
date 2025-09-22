@@ -1,0 +1,21 @@
+{% extends 'index.html' %}
+{% load static %}
+{% block content %}
+
+{% for msg in messages %}
+{{ msg }}
+{% endfor %}
+
+<h2>Login</h2>
+<form method="POST">
+  {% csrf_token %}
+    <label for="">Username: </label>
+  <input type="text" name="username" placeholder="Enter the username" class="form-control" required><br>
+
+   <label for="">Password: </label>
+  <input type="password" name="password" placeholder="Enter the password" class="form-control" required><br>
+  <button type="submit"  class="btn btn-secondary">Login</button>
+</form>
+
+
+{% endblock %}

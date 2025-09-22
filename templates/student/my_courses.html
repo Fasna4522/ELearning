@@ -1,0 +1,48 @@
+{% extends 'student/student_index.html' %}
+{% load static %}
+{% block content %}
+
+<div class="container mt-5 pt-5" style="position: relative; z-index: 100;">
+    {% for message in messages %}
+    <div class="alert alert-success text-center fade-out" id="payment-msg" style="margin-top: 80px;">
+        {{ message }}
+    </div>
+    {% endfor %}
+</div>
+
+
+<div class="container mt-5 pt-5">
+    <h2 class="mb-4">My Courses</h2>
+    {% for item in course_progress %}
+    <div class="card mb-4 shadow-sm">
+        <div class="card-body">
+            <h4 class="card-title">{{ item.course.title }}</h4>
+            <p class="text-muted">Enrolled on: {{ item.enrolled_at }}</p>
+
+            <div class="progress mb-2">
+                <div class="progress-bar bg-success" role="progressbar" style="width: {{ item.progress }}%;" aria-valuenow="{{ item.progress }}" aria-valuemin="0" aria-valuemax="100">{{ item.progress }}%</div>
+            </div>
+
+            <a href="{% url 'student_dashboard' %}" class="btn btn-outline-primary">Go to Course</a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const msg = document.getElementById("payment-msg");
+        if (msg) {
+            setTimeout(() => {
+                msg.style.transition = "opacity 0.6s ease";
+                msg.style.opacity = 0;
+                setTimeout(() => {
+                    msg.remove();
+                }, 600);
+            }, 5000); // 5 seconds
+        }
+    });
+</script>
+
+
+{% endblock %}

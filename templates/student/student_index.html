@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+  <title>Academics</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+
+  <link href="https://fonts.googleapis.com/css?family=Muli:300,400,700,900" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'fonts/icomoon/style.css' %}">
+
+  <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+  <link rel="stylesheet" href="{% static 'css/jquery-ui.css' %}">
+  <link rel="stylesheet" href="{% static 'css/owl.carousel.min.css' %} ">
+  <link rel="stylesheet" href="{% static 'css/owl.theme.default.min.css' %}">
+
+  <link rel="stylesheet" href="{% static 'css/jquery.fancybox.min.css' %}">
+
+  <link rel="stylesheet" href="{% static 'css/bootstrap-datepicker.css' %}">
+
+  <link rel="stylesheet" href="{% static 'fonts/flaticon/font/flaticon.css' %}">
+
+  <link rel="stylesheet" href="{% static 'css/aos.css' %}">
+  <link href="{% static 'css/jquery.mb.YTPlayer.min.css' %}" media="all" rel="stylesheet" type="text/css">
+
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+<style>
+  body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    margin: 0;
+}
+
+.site-navbar {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.site-wrap {
+    margin: 0 !important;
+    padding: 0 !important;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.hero-slide {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+}
+body {
+  background-color: #f7f9fc;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+}
+
+.greeting-card {
+  background-color: #ffffff;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+
+.card {
+  background-color: #ffffff;
+  border-radius: 1rem;
+}
+
+.progress-bar {
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.btn-primary {
+  background-color: #001f4d;
+  border: none;
+}
+
+.btn-primary:hover {
+  background-color: #003366;
+}
+
+.content {
+    flex: 1;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.site-wrap {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.content {
+  flex: 1;
+}
+
+
+</style>
+
+</head>
+
+<body data-spy="scroll" data-target=".site-navbar-target" data-offset="300">
+<div class="site-wrap d-flex flex-column min-vh-100">
+  <div class="site-wrap" >
+      <div class="content">
+
+    <div class="site-mobile-menu site-navbar-target">
+      <div class="site-mobile-menu-header">
+        <div class="site-mobile-menu-close mt-3">
+          <span class="icon-close2 js-menu-toggle"></span>
+        </div>
+      </div>
+      <div class="site-mobile-menu-body"></div>
+    </div>
+
+
+    <header class="site-navbar py-1 js-sticky-header site-navbar-target" role="banner" style="background-color: #001f4d;" >
+
+      <div class="container">
+        <div class="d-flex align-items-center">
+          <div class="site-logo">
+            <a href="index.html" class="d-block">
+<!--              <img src="{% static 'images/logo.jpg' %}" alt="Image" class="img-fluid">-->
+              <img src="{% static 'images/logo.png' %}" alt="Logo" class="img-fluid" style="height: 40px;">
+            </a>
+          </div>
+          <div class="mr-auto">
+            <nav class="site-navigation position-relative text-right" role="navigation">
+              <ul class="site-menu main-menu js-clone-nav mr-auto d-none d-lg-block">
+                <li class="active">
+                  <a href="{% url 'student_dashboard' %}" class="nav-link text-left" style="color: white;">Home</a>
+                </li>
+<!--                <li class="has-children">-->
+<!--                  <a href="#" class="nav-link text-left">About Us</a>-->
+<!--                  <ul class="dropdown">-->
+<!--                    <li><a href="teachers.html">Our Teachers</a></li>-->
+<!--                    <li><a href="about.html">Our School</a></li>-->
+<!--                  </ul>-->
+<!--                </li>-->
+<!--                <li>-->
+<!--                  <a href="admissions.html" class="nav-link text-left">Admissions</a>-->
+<!--                </li>-->
+                <li>
+                    <a href="{% url 'my_courses' %}" class="nav-link text-left" style="color: white;">My Courses</a>
+                  </li>
+
+                <li>
+                  <a href="{% url 'course_list' %}" class="nav-link text-left" style="color: white;">Purchase courses</a>
+                </li>
+
+
+              </ul>                                                                                                                                                                                                                                                                                          </ul>
+            </nav>
+
+          </div>
+         <div class="ml-auto">
+  <div class="logout-wrap">
+    <a href="{% url 'logout' %}" class="btn btn-danger px-4 py-2">Logout</a>
+  </div>
+</div>
+
+         
+        </div>
+      </div>
+
+    </header>
+
+
+    <div></div>
+
+      {% block content %}
+
+<div class="container mt-5">
+
+<!-- Greeting Section -->
+<div class="container" style="margin: 100px auto 40px;">
+  <div class="greeting-card d-flex align-items-center p-4" style="background-color: #e0f7fa">
+    <img src="{% static 'images/user2.png' %}" alt="Avatar" class="rounded-circle me-3" width="60" height="60">
+    <div>
+      <h4 class="mb-2" style="color: #001f4d; ">Good morning, <span style="color: #006400; font-weight: bold;">{{ first_name }}</span></h4>
+      <small class="text-muted">Continue where you left off</small>
+    </div>
+  </div>
+</div>
+
+
+  <!-- Course Cards -->
+  {% for item in dashboard_data %}
+  <div class="card shadow-sm mb-4 border-0 p-3">
+    <div class="row align-items-center">
+      <div class="col-md-8">
+        <!-- Course Title -->
+        <h5 class="text mb-1" style="color: #006400; font-weight: bold;">📘 {{ item.course.title }}</h5>
+        <p class="text-muted small">Enrolled on: {{ item.enrolled_at|date:"M d, Y - h:i a" }}</p>
+
+        <!-- Duration Info -->
+        <div class="mb-3">
+          <span class="badge bg-primary text-white me-2">🕒 Duration: {{ item.course.duration_in_days }} days</span>
+          <span class="badge bg-secondary text-white me-2">⏳ Days Left: {{ item.days_remaining }}</span>
+          <span class="badge bg-dark text-white">📅 Expires: {{ item.expiry_date }}</span>
+        </div>
+
+        <!-- Trainer Info -->
+        <div>
+
+          <h6 class="fw-bold mb-2">👨‍🏫 Trainer Info</h6>
+          <ul class="list-unstyled mb-0">
+            {% if item.is_enrolled_by_trainer %}
+
+            <li><strong>Name:</strong> {{ item.trainer.user.get_full_name|default:"Not Assigned" }}</li>
+            {% if item.trainer.skype_id %}
+                  <li><strong>Skype:</strong> {{ item.trainer.skype_id }}</li>
+                  {% endif %}
+                  {% if item.trainer.whatsapp_number %}
+                  <li><strong>WhatsApp:</strong>
+                    <a href="https://wa.me/{{ item.trainer.whatsapp_number }}" target="_blank" class="text-success text-decoration-none">
+                      {{ item.trainer.whatsapp_number }}
+                    </a>
+                  </li>
+                 {% endif %}
+            {% else %}
+              <div class="text-danger">⚠️ Not yet enrolled by trainer. Please wait.</div>
+            {% endif %}
+          </ul>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="mt-4">
+          <h6 class="fw-bold mb-2">📊 Progress</h6>
+          <p class="mb-1 text-muted small">{{ item.progress }}% class watched</p>
+          <div class="progress" style="height: 22px;">
+            <div class="progress-bar progress-bar-striped progress-bar-animated bg-success"
+                 role="progressbar"
+                 style="width: {{ item.progress }}%;"
+                 aria-valuenow="{{ item.progress }}"
+                 aria-valuemin="0" aria-valuemax="100">
+              {{ item.progress }}%
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Continue Button -->
+      <div class="col-md-4 text-end">
+        <a href="{% url 'view_course_videos' item.course.id %}" class="btn btn-primary" style="background-color: #003366; border-color: #003366;">
+          🚀 Continue Course
+        </a>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+    <div class="alert alert-info">No courses enrolled yet.</div>
+  {% endfor %}
+</div>
+
+
+            {%  endblock %}
+
+
+
+</div>
+ <footer class="footer custom-footer bg-dark text-white mt-auto py-3">
+      <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center">
+        <img src="{% static 'images/logo.png' %}" alt="Logo" class="img-fluid" style="height: 40px;">
+        <div class="text-white text-center text-md-end mt-2 mt-md-0">
+          &copy; <script>document.write(new Date().getFullYear());</script> All rights reserved |
+          Made with <i class="icon-heart" aria-hidden="true"></i> by
+          <a href="https://colorlib.com" class="text-white" target="_blank">Colorlib</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div id="loader" class="show fullscreen"><svg class="circular" width="48px" height="48px"><circle class="path-bg" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke="#eeeeee"/><circle class="path" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke-miterlimit="10" stroke="#51be78"/></svg></div>
+
+  <script src="{% static 'js/jquery-3.3.1.min.js' %}"></script>
+  <script src="{% static 'js/jquery-migrate-3.0.1.min.js' %}"></script>
+  <script src="{% static 'js/jquery-ui.js' %}"></script>
+  <script src="{% static 'js/popper.min.js' %}"></script>
+  <script src="{% static 'js/bootstrap.min.js' %}"></script>
+  <script src="{% static 'js/owl.carousel.min.js' %}"></script>
+  <script src="{% static 'js/jquery.stellar.min.js' %}"></script>
+  <script src="{% static 'js/jquery.countdown.min.js' %}"></script>
+  <script src="{% static 'js/bootstrap-datepicker.min.js' %}"></script>
+  <script src="{% static 'js/jquery.easing.1.3.js' %}"></script>
+  <script src="{% static 'js/aos.js' %}"></script>
+  <script src="{% static 'js/jquery.fancybox.min.js' %}"></script>
+  <script src="{% static 'js/jquery.sticky.js' %}"></script>
+  <script src="{% static 'js/jquery.mb.YTPlayer.min.js' %}"></script>
+
+
+
+
+  <script src="{% static 'js/main.js' %}"></script>
+  </div>
+</body>
+
+</html>

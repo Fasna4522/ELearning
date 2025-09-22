@@ -1,0 +1,56 @@
+{% extends 'manager/manager_index.html' %}
+{% load static %}
+{% block content %}
+
+<style>
+.table-custom {
+  background-color: #e0f7fa; /* light aqua */
+  color: #000; /* dark text */
+}
+.table-custom thead {
+  background-color: #0288d1; /* stronger blue */
+  color: white;
+}
+</style>
+
+
+
+<div class="container mt-5 pt-5">
+  <h3 class="mb-4">Student Course Progress</h3>
+  <table class="table table-striped table-custom">
+  <thead style="background-color: #0077b6; color: white;">
+    <tr>
+      <th>Student</th>
+      <th>Course</th>
+      <th>Videos Watched</th>
+      <th>Total Videos</th>
+      <th>Progress (%)</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for entry in progress_data %}
+    <tr style="color: #000;">
+      <td><strong>{{ entry.student }}</strong></td>
+      <td><strong>{{ entry.course }}</strong></td>
+      <td><strong>{{ entry.watched }}</strong></td>
+      <td><strong>{{ entry.total }}</strong></td>
+      <td>
+        <div class="progress" style="height: 25px;">
+          <div class="progress-bar bg-success" role="progressbar"
+               style="width: {{ entry.progress }}%;" aria-valuenow="{{ entry.progress }}"
+               aria-valuemin="0" aria-valuemax="100">
+            {{ entry.progress }}%
+          </div>
+        </div>
+      </td>
+    </tr>
+    {% empty %}
+    <tr>
+      <td colspan="5" class="text-center text-dark">No enrollments found.</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+</div>
+{% endblock %}

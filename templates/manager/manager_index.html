@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+  <title>Academics</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  <link href="https://fonts.googleapis.com/css?family=Muli:300,400,700,900" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'fonts/icomoon/style.css' %}">
+
+  <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+  <link rel="stylesheet" href="{% static 'css/jquery-ui.css' %}">
+  <link rel="stylesheet" href="{% static 'css/owl.carousel.min.css' %}">
+  <link rel="stylesheet" href="{% static 'css/owl.theme.default.min.css' %}">
+  <link rel="stylesheet" href="{% static 'css/jquery.fancybox.min.css' %}">
+  <link rel="stylesheet" href="{% static 'css/bootstrap-datepicker.css' %}">
+  <link rel="stylesheet" href="{% static 'fonts/flaticon/font/flaticon.css' %}">
+  <link rel="stylesheet" href="{% static 'css/aos.css' %}">
+  <link href="{% static 'css/jquery.mb.YTPlayer.min.css' %}" media="all" rel="stylesheet" type="text/css">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+  <style>
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.page-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.dashboard-btn {
+  width: 90%;
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 1.05rem;
+  border-radius: 12px;
+  font-weight: 600;
+  transition: all 0.2s ease-in-out;
+}
+
+.dashboard-btn:hover {
+  transform: scale(1.03);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+
+.content {
+  flex: 1;
+}
+.site-navbar .nav {
+  gap: 0.7rem;
+  white-space: nowrap;
+  flex-wrap: nowrap !important;
+}
+
+.site-navigation {
+  overflow-x: auto;
+}
+
+.site-logo img {
+  height: 40px;
+  display: block;
+}
+
+
+    body {
+      background-color: #f7f9fc;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+    }
+
+    .greeting-card {
+      background-color: #ffffff;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .card {
+      background-color: #ffffff;
+      border-radius: 1rem;
+    }
+
+    .progress-bar {
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+
+
+    .btn-primary {
+      background-color: #001f4d;
+      border: none;
+    }
+
+    .btn-primary:hover {
+      background-color: #003366;
+    }
+  </style>
+</head>
+
+<body data-spy="scroll" data-target=".site-navbar-target" data-offset="300">
+<div class="site-wrap d-flex flex-column min-vh-100">
+  <div class="page-wrapper">
+    <div class="site-wrap">
+      <div class="site-mobile-menu site-navbar-target">
+        <div class="site-mobile-menu-header">
+          <div class="site-mobile-menu-close mt-3">
+            <span class="icon-close2 js-menu-toggle"></span>
+          </div>
+        </div>
+        <div class="site-mobile-menu-body"></div>
+      </div>
+
+<header class="site-navbar py-3 js-sticky-header site-navbar-target" role="banner" style="background-color: #001f4d;">
+  <div class="container-fluid px-4">
+    <div class="d-flex align-items-center justify-content-between flex-nowrap">
+
+      <!-- Logo -->
+      <div class="site-logo me-4" style="flex-shrink: 0;">
+        <a href="{% url 'manager_dashboard' %}" class="d-block">
+          <img src="{% static 'images/logo.png' %}" alt="Logo" class="img-fluid" style="height: 40px;">
+        </a>
+      </div>
+
+      <!-- Navigation Links (Scrollable if needed) -->
+      <nav class="flex-grow-1 mx-3 overflow-auto">
+        <ul class="nav flex-nowrap align-items-center justify-content-center mb-0">
+          <li class="nav-item"><a href="{% url 'manager_dashboard' %}" class="nav-link text-white">Home</a></li>
+          <li class="nav-item"><a href="{% url 'add_course' %}" class="nav-link text-white">Add course</a></li>
+          <li class="nav-item"><a href="{% url 'add_trainer' %}" class="nav-link text-white">Add trainer</a></li>
+          <li class="nav-item"><a href="{% url 'assign_trainer' %}" class="nav-link text-white">Assign trainer</a></li>
+          <li class="nav-item"><a href="{% url 'update_payment' %}" class="nav-link text-white">Update payment</a></li>
+          <li class="nav-item"><a href="{% url 'analyze_progress' %}" class="nav-link text-white">Analyze Student Progress</a></li>
+          <li class="nav-item"><a href="{% url 'feedback_overview' %}" class="nav-link text-white">View feedbacks</a></li>
+        </ul>
+      </nav>
+
+      <!-- Logout Button -->
+      <div class="logout-wrap ms-3" style="flex-shrink: 0;">
+        <a href="{% url 'logout' %}" class="btn btn-danger px-4 py-2">Logout</a>
+      </div>
+
+    </div>
+  </div>
+</header>
+
+
+
+
+        {% block content %}
+
+<div class="container py-5 mt-5">
+
+  <!-- GREETING CARD -->
+  <div class="d-flex align-items-center p-4 mb-5 greeting-card shadow" style="background-color: #e6f7ff; border-radius: 16px;">
+    <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Manager Icon" class="me-4" style="width: 60px;">
+    <div>
+      <h4 class="mb-1">Welcome back, <strong style="color: #00704A;">{{ manager_name }}</strong></h4>
+      <p class="mb-0 text-muted">Manage your students, trainers, and courses</p>
+    </div>
+  </div>
+
+  <!-- DASHBOARD STATS CARDS -->
+  <div class="row g-4 mb-4">
+    <div class="col-md-3 col-sm-6">
+      <div class="card text-white text-center h-100" style="background-color: #28a745; border-radius: 12px;">
+        <div class="card-body">
+          <h6>Total Courses</h6>
+          <h3>{{ course_count }}</h3>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3 col-sm-6">
+      <div class="card text-white text-center h-100" style="background-color: #17a2b8; border-radius: 12px;">
+        <div class="card-body">
+          <h6>Total Students</h6>
+          <h3>{{ student_count }}</h3>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3 col-sm-6">
+      <div class="card text-white text-center h-100" style="background-color: #6f42c1; border-radius: 12px;">
+        <div class="card-body">
+          <h6>Total Trainers</h6>
+          <h3>{{ trainer_count }}</h3>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3 col-sm-6">
+      <div class="card text-white text-center h-100" style="background-color: #ffc107; border-radius: 12px;">
+        <div class="card-body">
+          <h6>Pending Payments</h6>
+          <h3>{{ pending_count }}</h3>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACTION BUTTONS -->
+<div class="row g-4 mt-4 px-2">
+  <!-- Row 1 -->
+  <div class="col-md-4 d-flex justify-content-center">
+    <a href="{% url 'add_course' %}" class="btn btn-primary dashboard-btn">
+      ➕ Add New Course
+    </a>
+  </div>
+  <div class="col-md-4 d-flex justify-content-center">
+    <a href="{% url 'add_trainer' %}" class="btn btn-outline-dark dashboard-btn">
+      👤 Add Trainer
+    </a>
+  </div>
+  <div class="col-md-4 d-flex justify-content-center">
+    <a href="{% url 'assign_trainer' %}" class="btn btn-outline-dark dashboard-btn">
+      ✅ Assign Trainer
+    </a>
+  </div>
+</div>
+
+<!-- Row 2 with extra top margin -->
+<div class="row g-4 mt-3 px-2">
+  <div class="col-md-4 d-flex justify-content-center">
+    <a href="{% url 'update_payment' %}" class="btn btn-outline-dark dashboard-btn">
+      💳 Update Payment
+    </a>
+  </div>
+  <div class="col-md-4 d-flex justify-content-center">
+    <a href="{% url 'analyze_progress' %}" class="btn btn-outline-dark dashboard-btn">
+      📊 Analyze Progress
+    </a>
+  </div>
+  <div class="col-md-4 d-flex justify-content-center">
+    <a href="{% url 'feedback_overview' %}" class="btn btn-outline-dark dashboard-btn">
+      🗣️ View Feedbacks
+    </a>
+  </div>
+</div>
+
+
+</div>
+
+
+
+        {% endblock %}
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer custom-footer bg-dark text-white mt-auto py-3">
+      <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center">
+        <img src="{% static 'images/logo.png' %}" alt="Logo" class="img-fluid" style="height: 40px;">
+        <div class="text-white text-center text-md-end mt-2 mt-md-0">
+          &copy; <script>document.write(new Date().getFullYear());</script> All rights reserved |
+          Made with <i class="icon-heart" aria-hidden="true"></i> by
+          <a href="https://colorlib.com" class="text-white" target="_blank">Colorlib</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+    </div>
+  </div>
+
+  <div id="loader" class="show fullscreen">
+    <svg class="circular" width="48px" height="48px">
+      <circle class="path-bg" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke="#eeeeee" />
+      <circle class="path" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke-miterlimit="10" stroke="#51be78" />
+    </svg>
+  </div>
+
+  <script src="{% static 'js/jquery-3.3.1.min.js' %}"></script>
+  <script src="{% static 'js/jquery-migrate-3.0.1.min.js' %}"></script>
+  <script src="{% static 'js/jquery-ui.js' %}"></script>
+  <script src="{% static 'js/popper.min.js' %}"></script>
+  <script src="{% static 'js/bootstrap.min.js' %}"></script>
+  <script src="{% static 'js/owl.carousel.min.js' %}"></script>
+  <script src="{% static 'js/jquery.stellar.min.js' %}"></script>
+  <script src="{% static 'js/jquery.countdown.min.js' %}"></script>
+  <script src="{% static 'js/bootstrap-datepicker.min.js' %}"></script>
+  <script src="{% static 'js/jquery.easing.1.3.js' %}"></script>
+  <script src="{% static 'js/aos.js' %}"></script>
+  <script src="{% static 'js/jquery.fancybox.min.js' %}"></script>
+  <script src="{% static 'js/jquery.sticky.js' %}"></script>
+  <script src="{% static 'js/jquery.mb.YTPlayer.min.js' %}"></script>
+  <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>

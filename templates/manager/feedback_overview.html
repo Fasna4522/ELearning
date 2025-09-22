@@ -1,0 +1,107 @@
+{% extends 'manager/manager_index.html' %}
+{% load static %}
+{% block content %}
+<style>
+    .star-rating {
+        color: #ffc107; /* Bootstrap warning (gold) */
+        font-size: 1.2rem;
+    }
+    .star-rating .inactive {
+        color: #dee2e6; /* light gray for inactive stars */
+    }
+    .feedback-table th {
+        background-color: #a0d9eb;
+        color: #003f5c;
+        font-weight: bold;
+        text-align: center;
+    }
+    .feedback-table td {
+        background-color: #eaf8fc;
+        color: #212529; /* dark text */
+        vertical-align: middle;
+    }
+</style>
+
+<div class="container mt-5 pt-5" style="padding-top: 200px;">
+    <h2 class="mb-5 text-center fw-bold" style="color: #0c4c79;">Student Feedback Overview</h2>
+
+    <!-- Trainer Feedback Table -->
+    <h4 class="mb-3" style="color: #0c4c79;">Trainer Feedback</h4>
+    {% if trainer_feedback %}
+    <div class="table-responsive mb-5">
+        <table class="table table-bordered table-hover shadow-sm feedback-table text-center">
+            <thead>
+                <tr>
+                    <th>Trainer Name</th>
+                    <th>Student</th>
+                    <th>Rating</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for rating in trainer_feedback %}
+                <tr>
+                    <td>{{ rating.trainer.user.get_full_name|default:rating.trainer.user.username }}</td>
+
+                    <td>{{ rating.student.get_full_name }}</td>
+                    <td>
+                        <div class="star-rating">
+                            {% for i in "12345" %}
+                                {% if forloop.counter <= rating.rating %}
+                                    ★
+                                {% else %}
+                                    <span class="inactive">★</span>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                    </td>
+                    <td>{{ rating.rated_at|date:"Y-m-d H:i" }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="alert alert-info text-center">No trainer feedback available.</div>
+    {% endif %}
+
+    <!-- Video Feedback Table -->
+    <h4 class="mb-3" style="color: #0c4c79;">Video Feedback</h4>
+    {% if video_feedback %}
+    <div class="table-responsive mb-5">
+        <table class="table table-bordered table-hover shadow-sm feedback-table text-center">
+            <thead>
+                <tr>
+                    <th>Video Title</th>
+                    <th>Student</th>
+                    <th>Rating</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for rating in video_feedback %}
+                <tr>
+                    <td>{{ rating.video.title }}</td>
+                    <td>{{ rating.student.get_full_name }}</td>
+                    <td>
+                        <div class="star-rating">
+                            {% for i in "12345" %}
+                                {% if forloop.counter <= rating.rating %}
+                                    ★
+                                {% else %}
+                                    <span class="inactive">★</span>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                    </td>
+                    <td>{{ rating.rated_at|date:"Y-m-d H:i" }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="alert alert-info text-center">No video feedback available.</div>
+    {% endif %}
+</div>
+{% endblock %}

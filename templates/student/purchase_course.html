@@ -1,0 +1,23 @@
+{% extends 'student/student_index.html' %}
+{% block content %}
+
+<div class="container mt-5 pt-5">
+    <h2 class="mb-3 text-center">Purchase {{ course.title }}</h2>
+    <p class="text-center">Price: ₹{{ course.price }}</p>
+
+    <div class="text-center">
+        <form method="POST" action="{% url 'purchase_course' course.id %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-success btn-lg">💳 Pay Online (Stripe)</button>
+        </form>
+
+        <p class="my-3">OR</p>
+
+        <form method="POST" action="{% url 'offline_request' course.id %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-outline-primary btn-lg">🏦 I Paid Offline (Request Manager)</button>
+        </form>
+    </div>
+</div>
+
+{% endblock %}
